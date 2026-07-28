@@ -1,0 +1,455 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import Link from "next/link";
+import {
+  MessageCircle,
+  Phone,
+  Instagram,
+  Users,
+  TrendingUp,
+  Inbox,
+  Send,
+  Archive,
+  Filter,
+  Search,
+} from "lucide-react";
+import SpotlightBackground from "@/components/ui/spotlight-background";
+
+function HeroVideoMockup({
+  onReady,
+  src = "/videos/videoadsherohome.mp4",
+  poster = "/videos/videoadsherohome-poster.jpg",
+  alt = "Dashboard Preview",
+}: {
+  onReady?: () => void;
+  src?: string;
+  poster?: string;
+  alt?: string;
+}) {
+  const [isReady, setIsReady] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsReady(true);
+      onReady?.();
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [onReady]);
+
+  return (
+    <div className="w-full h-full bg-black rounded-xl overflow-hidden relative">
+      {hasError ? (
+        <img
+          src={poster}
+          alt={alt}
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <video
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={poster}
+          className="w-full h-full object-cover"
+          onLoadedData={() => setIsReady(true)}
+          onError={() => setHasError(true)}
+        />
+      )}
+
+      {!isReady && !hasError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/60">
+          <div className="h-9 w-9 rounded-full border-2 border-[#FFB800]/30 border-t-[#FFB800] animate-spin" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Mockups que alternam no lado direito
+const slides = [
+  {
+    id: 0,
+    label: "Dashboard de Conversões",
+  },
+];
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.215, 0.61, 0.355, 1] },
+  },
+};
+
+export default function Hero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [activePanel, setActivePanel] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const panelInterval = setInterval(() => {
+      setActivePanel((prev) => (prev === 0 ? 1 : 0));
+    }, 25000);
+    return () => clearInterval(panelInterval);
+  }, []);
+
+  return (
+    <section className="relative min-h-[100svh] lg:min-h-screen 5xl:min-h-[100svh] bg-[#050505] z-0 overflow-hidden flex flex-col pt-20 lg:pt-24">
+      <motion.div
+        initial={false}
+        animate={{ x: activePanel === 0 ? "0%" : "-50%" }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 flex w-[200%] bg-[#050505]"
+      >
+        <div className="relative w-1/2 h-full flex items-start justify-center pt-28 lg:pt-32">
+          <SpotlightBackground className="absolute inset-0">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='4' y='4' width='112' height='112' rx='20' ry='20' fill='none' stroke='%23FFFFFF' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E")`,
+                  backgroundSize: "120px 120px",
+                }}
+              />
+              <div className="absolute -bottom-[30%] left-1/2 -translate-x-1/2 w-[clamp(800px,40vw,1600px)] h-[clamp(600px,30vw,1200px)] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,184,0,0.18),transparent_70%)] blur-3xl pointer-events-none" />
+              <div className="relative w-full h-full max-w-7xl 2xl:max-w-[92%] 4xl:max-w-[105rem] 5xl:max-w-[110rem] 6xl:max-w-[120rem] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 4xl:px-28 5xl:px-32 6xl:px-60 flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] 2xl:grid-cols-[1.25fr_1fr] 3xl:grid-cols-[1.35fr_1fr] 4xl:grid-cols-[1fr_1fr] 5xl:grid-cols-[0.95fr_1.05fr] 6xl:grid-cols-[0.8fr_1fr] gap-6 lg:gap-10 2xl:gap-14 3xl:gap-20 5xl:gap-16 6xl:gap-20 lg:items-start 5xl:items-center min-w-0 pt-28 lg:pt-32 pb-8 lg:pb-20">
+                {/* Texto */}
+                <motion.div
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="flex flex-col gap-6"
+                >
+                  <motion.h1
+                    variants={itemVariants}
+                    className="text-[clamp(1.25rem,8vw,5.25rem)] lg:text-[clamp(2.75rem,3.8vw,4.5rem)] 3xl:text-[clamp(3.5rem,3.2vw,5.5rem)] font-extrabold tracking-tight leading-[1.04] break-words text-center lg:text-left text-balance max-w-2xl lg:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl 5xl:max-w-[64rem] 6xl:max-w-[72rem] mx-auto lg:mx-0"
+                  >
+                    <span className="text-white">Cada venda tem uma origem.</span>
+                    <br />
+                    <span className="text-[#FFB800]">A Ratoeira te mostra qual é.</span>
+                  </motion.h1>
+
+                  <motion.p
+                    variants={itemVariants}
+                    className="text-[clamp(1rem,1.15vw,1.125rem)] 3xl:text-[clamp(1.125rem,1.2vw,1.5rem)] text-gray-400/70 leading-relaxed max-w-xl 2xl:max-w-[34rem] 3xl:max-w-[46rem] 4xl:max-w-[56rem] 5xl:max-w-[48rem] 6xl:max-w-[56rem] text-center lg:text-left"
+                  >
+                    Operações reais reportam aumento de lucro em até 60% quando passam a rastrear com dado real. Cada clique, cada lead, cada venda — origem rastreada no Google e no Meta, em tempo real.
+                  </motion.p>
+
+                  {/* CTA — desktop only, inside text flow */}
+                  <motion.div variants={itemVariants} className="hidden lg:flex flex-col gap-2">
+                    <Link
+                      href="/planos#vamos-transformar"
+                      className="inline-flex self-center lg:self-start items-center justify-center px-6 py-3 bg-brand-primary text-white font-semibold text-sm rounded-button hover:bg-brand-primary-hover transition-colors duration-200 text-center"
+                    >
+                      Começar grátis
+                    </Link>
+                    <span className="text-gray-400/60 text-sm text-center lg:text-left">Plano gratuito disponível. Sem cartão.</span>
+                  </motion.div>
+                </motion.div>
+
+                {/* Mockup - visível em todas as telas */}
+                <motion.div
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
+                  className="relative lg:col-start-2 lg:row-start-1"
+                >
+                  <div className="relative rounded-2xl overflow-hidden border border-neutral-200 bg-[#0d0d0d] shadow-card-resting h-[clamp(280px,55vw,420px)] lg:h-[clamp(420px,46vh,640px)] 2xl:h-[clamp(520px,22vw,820px)] 3xl:h-[clamp(600px,24vw,900px)] 5xl:h-[clamp(720px,22vw,1100px)] 6xl:h-[clamp(850px,20vw,1300px)]">
+                    <div className="bg-[#161616] border-b border-white/5 px-4 py-3 flex items-center justify-between">
+                      <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-amber-500/40" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/40" />
+                      </div>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={activeSlide}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="text-neutral-500 text-[10px] font-semibold tracking-widest uppercase absolute left-1/2 -translate-x-1/2"
+                        >
+                          {slides[activeSlide].label}
+                        </motion.span>
+                      </AnimatePresence>
+                      <div className="flex gap-1">
+                        {slides.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setActiveSlide(i)}
+                            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                              i === activeSlide ? "bg-[#E6A600]" : "bg-white/20"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative h-[calc(100%-45px)] p-3">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeSlide}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.4, ease: "easeInOut" }}
+                          className="absolute inset-3"
+                        >
+                          <HeroVideoMockup
+                            src="/videos/hero1.mov"
+                            poster="/videos/video1-poster.jpg"
+                            alt="Ratoeira Ads Preview"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
+
+                  {/* Cards flutuantes - desktop apenas */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.2, duration: 0.5 }}
+                    className="absolute -bottom-5 -left-8 bg-white border border-neutral-200 rounded-xl px-4 py-3 items-center gap-3 shadow-card-hover hidden lg:flex"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                      <TrendingUp className="w-4 h-4 text-emerald-400" />
+                    </div>
+                    <div>
+                      <p className="text-text-primary text-xs font-bold">~100%</p>
+                      <p className="text-text-secondary text-[10px]">conversões rastreadas</p>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.4, duration: 0.5 }}
+                    className="absolute -top-5 -right-4 bg-white border border-neutral-200 rounded-xl px-4 py-3 items-center gap-3 shadow-card-hover hidden lg:flex"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-[#E6A600]/20 flex items-center justify-center">
+                      <Users className="w-4 h-4 text-[#E6A600]" />
+                    </div>
+                    <div>
+                      <p className="text-text-primary text-xs font-bold">+2.600</p>
+                      <p className="text-text-secondary text-[10px]">anunciantes ativos</p>
+                    </div>
+                  </motion.div>
+                </motion.div>
+
+                {/* Slider Controls */}
+                <div className="relative z-30 flex items-center justify-center gap-3 bg-black/80 backdrop-blur-md px-4 py-2 rounded-full border border-brand-primary/50 mt-4 w-fit mx-auto order-3 lg:order-none lg:col-span-2">
+                  <button 
+                    onClick={() => setActivePanel((prev) => (prev === 0 ? 1 : 0))}
+                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-neutral-200 transition-colors"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  
+                  <div className="flex gap-2 items-center px-2">
+                    <button 
+                      onClick={() => setActivePanel(0)}
+                      className={`transition-all duration-300 rounded-full ${activePanel === 0 ? 'w-8 h-3 bg-[#FFB800]' : 'w-3 h-3 bg-white/40 hover:bg-white/60'}`}
+                      aria-label="Slide 1"
+                    />
+                    <button 
+                      onClick={() => setActivePanel(1)}
+                      className={`transition-all duration-300 rounded-full ${activePanel === 1 ? 'w-8 h-3 bg-[#FFB800]' : 'w-3 h-3 bg-white/40 hover:bg-white/60'}`}
+                      aria-label="Slide 2"
+                    />
+                  </div>
+
+                  <button 
+                    onClick={() => setActivePanel((prev) => (prev === 0 ? 1 : 0))}
+                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-neutral-200 transition-colors"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+
+                {/* CTA — mobile only, after slider */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
+                  className="flex lg:hidden flex-col gap-2 pt-2 order-4"
+                >
+                  <Link
+                    href="/planos#vamos-transformar"
+                    className="inline-flex self-center lg:self-start items-center justify-center px-6 py-3 bg-brand-primary text-white font-semibold text-sm rounded-button hover:bg-brand-primary-hover transition-colors duration-200 text-center"
+                  >
+                    Começar grátis
+                  </Link>
+                  <span className="text-gray-400/60 text-sm text-center lg:text-left">Plano gratuito disponível. Sem cartão.</span>
+                </motion.div>
+              </div>
+            </SpotlightBackground>
+        </div>
+
+        <div className="relative w-1/2 h-full flex items-start justify-center overflow-hidden pt-28 lg:pt-32">
+          <SpotlightBackground className="absolute inset-0">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='4' y='4' width='112' height='112' rx='20' ry='20' fill='none' stroke='%23FFFFFF' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E")`,
+                  backgroundSize: "120px 120px",
+                }}
+              />
+              <div className="relative w-full h-full max-w-7xl 2xl:max-w-[92%] 4xl:max-w-[105rem] 5xl:max-w-[110rem] 6xl:max-w-[120rem] mx-auto px-4 sm:px-6 lg:px-12 2xl:px-16 4xl:px-28 5xl:px-32 6xl:px-60 flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] 2xl:grid-cols-[1.25fr_1fr] 3xl:grid-cols-[1.35fr_1fr] 4xl:grid-cols-[1fr_1fr] 5xl:grid-cols-[0.95fr_1.05fr] 6xl:grid-cols-[0.8fr_1fr] gap-6 lg:gap-10 2xl:gap-14 3xl:gap-20 5xl:gap-16 6xl:gap-20 lg:items-start 5xl:items-center min-w-0 pt-28 lg:pt-32 pb-8 lg:pb-20">
+                {/* Texto */}
+                <div className="flex flex-col gap-6">
+                  <h2 className="text-[clamp(1.15rem,6vw,3.5rem)] sm:text-[clamp(1.5rem,5vw,4rem)] lg:text-[clamp(2.75rem,3.8vw,4.5rem)] 3xl:text-[clamp(3.5rem,3.2vw,5.5rem)] font-extrabold tracking-tight leading-tight lg:leading-[1.04] text-white break-words text-center lg:text-left text-balance max-w-2xl lg:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl 5xl:max-w-[64rem] 6xl:max-w-[72rem] mx-auto lg:mx-0">
+                    Páginas que convertem.{" "}
+                    <span style={{ color: "var(--color-brand-primary)" }}>
+                      Integradas ao seu trackeamento desde o primeiro clique.
+                    </span>
+                  </h2>
+                  <p className="text-[clamp(0.875rem,3vw,1.125rem)] sm:text-[clamp(1rem,2vw,1.125rem)] 3xl:text-[clamp(1.125rem,1.2vw,1.5rem)] text-gray-400/70 leading-relaxed max-w-2xl 2xl:max-w-[34rem] 3xl:max-w-[46rem] 4xl:max-w-[56rem] 5xl:max-w-[48rem] text-center lg:text-left">
+                    Templates prontos e validados, Flash Pages que abrem em menos de 1 segundo e criação por IA com 1 clique. Cada página já nasce com o trackeamento integrado — sem scripts avulsos, sem configuração manual, sem dado perdido entre a página e a campanha.
+                  </p>
+
+                  {/* CTA — desktop only, inside text flow */}
+                  <div className="hidden lg:flex items-center justify-start gap-3 pt-2">
+                    <Link
+                      href="/solucoes/ratoeira-pages"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary text-white font-semibold text-sm rounded-button hover:bg-brand-primary-hover transition-colors duration-200 text-center"
+                    >
+                      Conhecer o Ratoeira Pages →
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Mockup Pages - visível em todas as telas */}
+                <motion.div
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
+                  className="relative lg:col-start-2 lg:row-start-1"
+                >
+                  <div className="relative rounded-2xl overflow-hidden border border-neutral-200 bg-[#0d0d0d] shadow-card-resting h-[clamp(280px,55vw,420px)] lg:h-[clamp(420px,46vh,640px)] 2xl:h-[clamp(520px,22vw,820px)] 3xl:h-[clamp(600px,24vw,900px)] 5xl:h-[clamp(720px,22vw,1100px)] 6xl:h-[clamp(850px,20vw,1300px)]">
+                    <div className="bg-[#161616] border-b border-white/5 px-4 py-3 flex items-center justify-between">
+                      <div className="flex gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-amber-500/40" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/40" />
+                      </div>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={activeSlide}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="text-neutral-500 text-[10px] font-semibold tracking-widest uppercase absolute left-1/2 -translate-x-1/2"
+                        >
+                          Páginas que Convertem
+                        </motion.span>
+                      </AnimatePresence>
+                      <div className="flex gap-1">
+                        {slides.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setActiveSlide(i)}
+                            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                              i === activeSlide ? "bg-[#E6A600]" : "bg-white/20"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative h-[calc(100%-45px)] p-3">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeSlide}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.4, ease: "easeInOut" }}
+                          className="absolute inset-3"
+                        >
+                          <HeroVideoMockup
+                            src="/videos/hero2.mov"
+                            poster="/videos/videopagesheroslide2-poster.jpg"
+                            alt="Ratoeira Pages Preview"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Slider Controls */}
+                <div className="relative lg:absolute z-30 lg:bottom-8 lg:left-1/2 lg:-translate-x-1/2 flex items-center justify-center gap-3 bg-black/80 backdrop-blur-md px-4 py-2 rounded-full border border-brand-primary/50 order-3 lg:order-none mt-4 lg:mt-0 w-fit mx-auto">
+                  <button 
+                    onClick={() => setActivePanel((prev) => (prev === 0 ? 1 : 0))}
+                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-neutral-200 transition-colors"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  
+                  <div className="flex gap-2 items-center px-2">
+                    <button 
+                      onClick={() => setActivePanel(0)}
+                      className={`transition-all duration-300 rounded-full ${activePanel === 0 ? 'w-8 h-3 bg-[#FFB800]' : 'w-3 h-3 bg-white/40 hover:bg-white/60'}`}
+                      aria-label="Slide 1"
+                    />
+                    <button 
+                      onClick={() => setActivePanel(1)}
+                      className={`transition-all duration-300 rounded-full ${activePanel === 1 ? 'w-8 h-3 bg-[#FFB800]' : 'w-3 h-3 bg-white/40 hover:bg-white/60'}`}
+                      aria-label="Slide 2"
+                    />
+                  </div>
+
+                  <button 
+                    onClick={() => setActivePanel((prev) => (prev === 0 ? 1 : 0))}
+                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center hover:bg-neutral-200 transition-colors"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+
+                {/* CTA — mobile only, after slider */}
+                <div className="flex lg:hidden items-center justify-center gap-3 pt-2 order-4">
+                  <Link
+                    href="/solucoes/ratoeira-pages"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary text-white font-semibold text-sm rounded-button hover:bg-brand-primary-hover transition-colors duration-200"
+                  >
+                    Conhecer o Ratoeira Pages →
+                  </Link>
+                </div>
+              </div>
+            </SpotlightBackground>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
